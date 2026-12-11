@@ -1,5 +1,4 @@
 import { leadership } from "./leadership";
-import { SITE } from "../config";
 
 export interface BusinessCardDetails {
   slug: string;
@@ -8,36 +7,29 @@ export interface BusinessCardDetails {
   postnominal?: string;
   portrait: string;
   email: string;
-  phone: string;
-  phoneDisplay: string;
-  phoneLabel: string;
+  directPhone?: string;
+  directPhoneDisplay?: string;
   linkedin?: string;
 }
 
-const contacts: Record<string, Pick<BusinessCardDetails, "email" | "phone" | "phoneDisplay" | "phoneLabel">> = {
+const contacts: Record<string, Pick<BusinessCardDetails, "email" | "directPhone" | "directPhoneDisplay">> = {
   "rita-irurhe": {
     email: "rita.irurhe@zendalelimited.com",
-    phone: "+2349067063586",
-    phoneDisplay: "+234 906 706 3586",
-    phoneLabel: "Direct phone",
+    directPhone: "+2349067063586",
+    directPhoneDisplay: "+234 906 706 3586",
   },
   "bukola-oladipupo": {
     email: "hr@zendalelimited.com",
-    phone: "+2349136092819",
-    phoneDisplay: "+234 913 609 2819",
-    phoneLabel: "Direct phone",
+    directPhone: "+2349136092819",
+    directPhoneDisplay: "+234 913 609 2819",
   },
   "everester-oguh": {
     email: "everester.oguh@zendalelimited.com",
-    phone: "+2348128012255",
-    phoneDisplay: "+234 812 801 2255",
-    phoneLabel: "Direct phone",
+    directPhone: "+2348128012255",
+    directPhoneDisplay: "+234 812 801 2255",
   },
   "tunde-oyelakin": {
     email: "cfo@zendalelimited.com",
-    phone: SITE.phoneE164,
-    phoneDisplay: SITE.phoneDisplay,
-    phoneLabel: "Zendale office line",
   },
 };
 
