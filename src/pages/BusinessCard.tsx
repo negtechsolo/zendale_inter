@@ -35,8 +35,8 @@ export default function BusinessCard() {
           </span>
         </header>
 
-        <div className="mt-8 overflow-hidden border border-ink/10 bg-white shadow-[0_24px_70px_rgba(11,27,51,0.08)] sm:mt-12 md:grid md:grid-cols-[0.86fr_1.14fr]">
-          <div className="relative bg-ink">
+        <div className="mt-8 overflow-hidden border border-ink/10 bg-white shadow-[0_24px_70px_rgba(11,27,51,0.08)] sm:mt-12 md:grid md:grid-cols-2">
+          <div className="relative min-w-0 bg-ink">
             <SmartImage
               src={card.portrait}
               alt={`Portrait of ${card.name}`}
@@ -49,7 +49,7 @@ export default function BusinessCard() {
             <div aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-1 bg-brass" />
           </div>
 
-          <div className="flex flex-col px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
+          <div className="flex min-w-0 flex-col px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
             <p className="eyebrow text-steel">Zendale Limited · Digital business card</p>
             <h1 className="mt-5 font-display text-[2.3rem] leading-[1.12] text-ink sm:text-5xl">
               {card.name}
