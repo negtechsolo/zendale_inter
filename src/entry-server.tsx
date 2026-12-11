@@ -5,6 +5,7 @@ import { beginSsr, endSsr, type ResolvedSeo } from "./lib/seo";
 import { facilities, facilityProfilePath } from "./data/facilities";
 import { articlePath, publishedArticles } from "./data/articles";
 import { SITE } from "./config";
+import { businessCards } from "./data/businessCards";
 
 export { beginSsr, endSsr };
 
@@ -61,6 +62,7 @@ const staticRoutes = [
 export function getRoutes(): string[] {
   return [
     ...staticRoutes,
+    ...businessCards.map(card => `/card/${card.slug}`),
     ...projects.map(story => story.path),
     ...news.map(story => story.path),
     ...facilities.map((facility) => facilityProfilePath(facility.id)),
@@ -70,6 +72,7 @@ export function getRoutes(): string[] {
 
 /** Maps a route to the page module that renders it, for module preloading. */
 export function routeModule(route: string): string {
+  if (route.startsWith("/card/")) return "src/pages/BusinessCard.tsx";
   if (route === "/leadership") return "src/pages/Leadership.tsx";
   if (route === "/supply-quote") return "src/pages/SupplyQuote.tsx";
   if (route === "/news" || route === "/impact") return "src/pages/Updates.tsx";

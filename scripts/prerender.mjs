@@ -168,7 +168,7 @@ for (const route of [...routes, "/__404__"]) {
 
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, page, "utf8");
-  if (!is404) written.push(route);
+  if (!is404 && seo?.robots?.startsWith("index")) written.push(route);
   console.log(`[prerender] ${is404 ? "404.html" : route.padEnd(42)} ${(html.length / 1024).toFixed(1)} kB`);
 }
 

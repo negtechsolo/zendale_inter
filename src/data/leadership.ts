@@ -46,12 +46,12 @@ export const leadership: Leader[] = [
     ],
   },
   {
-    id: "tunde-adribigbe",
-    name: "Tunde Adribigbe",
+    id: "tunde-oyelakin",
+    name: "Tunde Oyelakin",
     title: "Chief Financial Officer",
     image: "real/tunde-adribigbe.webp",
     biography: [
-      "Tunde Adribigbe serves as Chief Financial Officer, representing the finance function within the group’s leadership team. His role brings a financial perspective to the decisions that support the organisation and its healthcare network.",
+      "Tunde Oyelakin serves as Chief Financial Officer, representing the finance function within the group’s leadership team. His role brings a financial perspective to the decisions that support the organisation and its healthcare network.",
       "Financial stewardship is an important part of sustaining healthcare institutions. Planning resources, understanding costs and weighing investment priorities all sit alongside the clinical and operational decisions involved in delivering care. The finance function provides an essential point of connection between the group’s ambitions and the resources needed to support them."
     ],
   },

@@ -48,6 +48,7 @@ const Careers = lazyRetry(() => import("./pages/Careers"));
 const Contact = lazyRetry(() => import("./pages/Contact"));
 const Privacy = lazyRetry(() => import("./pages/Privacy"));
 const NotFound = lazyRetry(() => import("./pages/NotFound"));
+const BusinessCard = lazyRetry(() => import("./pages/BusinessCard"));
 
 /**
  * Route chunks are prefetched on intent rather than on idle.
@@ -188,6 +189,7 @@ export default function App() {
   usePrefetchOnIntent();
   return (
     <Routes>
+      <Route path="/card/:slug" element={<BusinessCard />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/leadership" element={<Leadership />} />
