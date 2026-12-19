@@ -49,7 +49,12 @@ function preloadsFor(route) {
   // Only the page chunk itself: its shared dependencies are already in the
   // entry's own preload graph, and following the full import list would drag
   // heavy optional chunks onto pages that never use them.
-  return `    <link rel="modulepreload" crossorigin href="/${entry.file}" />`;
+  const preload = `    <link rel="modulepreload" crossorigin href="/${entry.file}" />`;
+  if (routeModule(route) !== "src/pages/Magazine.tsx") return preload;
+  // Apply the digital edition's local styles before the reader hydrates.
+  return [preload, ...(entry.css ?? []).map(file =>
+    `    <link rel="stylesheet" href="/${file}" />`
+  )].join("\n");
 }
 
 /* ---- head construction ------------------------------------------------ */

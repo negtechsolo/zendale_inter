@@ -49,6 +49,8 @@ const Contact = lazyRetry(() => import("./pages/Contact"));
 const Privacy = lazyRetry(() => import("./pages/Privacy"));
 const NotFound = lazyRetry(() => import("./pages/NotFound"));
 const BusinessCard = lazyRetry(() => import("./pages/BusinessCard"));
+const loadMagazine = () => import("./pages/Magazine");
+const Magazine = lazyRetry(loadMagazine);
 
 /**
  * Route chunks are prefetched on intent rather than on idle.
@@ -70,6 +72,8 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
   "/partnerships": () => import("./pages/Partnerships"),
   "/how-we-work": () => import("./pages/HowWeWork"),
   "/resources": () => import("./pages/Resources"),
+  "/magazine": loadMagazine,
+  "/magazine/2026": loadMagazine,
   "/profile": () => import("./pages/Profile"),
   "/downloads": () => import("./pages/Downloads"),
   "/case-studies": () => import("./pages/CaseStudies"),
@@ -190,6 +194,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/card/:slug" element={<BusinessCard />} />
+      <Route path="/magazine" element={<Magazine />} />
+      <Route path="/magazine/2026" element={<Magazine />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/leadership" element={<Leadership />} />
